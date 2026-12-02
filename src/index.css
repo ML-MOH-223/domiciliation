@@ -1,0 +1,179 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --gestio-primary: #0D7377;
+    --gestio-primary-hover: #0A5D61;
+    --gestio-primary-soft: #EBF6F5;
+    --gestio-success: #059669;
+    --gestio-success-soft: #ECFDF5;
+    --gestio-error: #DC2626;
+    --gestio-error-soft: #FEF2F2;
+    --gestio-bg: #F8FAFC;
+    --gestio-border: #E2E8F0;
+  }
+
+  html {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #EEF3F6;
+    color: #0F172A;
+    font-size: 1rem; /* 16px body minimum */
+    line-height: 1.55;
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease,
+      box-shadow 150ms ease, transform 120ms ease;
+  }
+
+  button:active:not(:disabled) {
+    transform: scale(0.985);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.font-handwritten {
+  font-family: 'Caveat', 'Segoe Script', cursive;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* ==================== ELEVATED CARDS & FLOATING TABLE-ROW SYSTEM ==================== */
+.gestio-card {
+  background-color: #FFFFFF;
+  border: 1px solid rgba(203, 213, 225, 0.9);
+  border-radius: 1.5rem; /* 24px unmistakable rounding */
+  box-shadow:
+    0 1px 3px rgba(15, 23, 42, 0.05),
+    0 10px 28px -10px rgba(15, 23, 42, 0.1);
+}
+
+.gestio-card-interactive {
+  background-color: #FFFFFF;
+  border: 1px solid rgba(203, 213, 225, 0.9);
+  border-radius: 1.5rem;
+  box-shadow:
+    0 1px 3px rgba(15, 23, 42, 0.05),
+    0 10px 28px -10px rgba(15, 23, 42, 0.1);
+  transition: transform 160ms ease, border-color 160ms ease, box-shadow 180ms ease;
+}
+
+.gestio-card-interactive:hover {
+  transform: translateY(-2px);
+  border-color: rgba(13, 115, 119, 0.5);
+  box-shadow:
+    0 4px 10px rgba(15, 23, 42, 0.06),
+    0 18px 34px -12px rgba(13, 115, 119, 0.2);
+}
+
+.gestio-list-well {
+  background-color: #F3F6FA;
+}
+
+.gestio-row-card {
+  background-color: #FFFFFF;
+  border: 1px solid rgba(203, 213, 225, 0.85);
+  border-radius: 1.125rem; /* 18px crisp card rounding */
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 4px 14px -4px rgba(15, 23, 42, 0.07);
+  transition: transform 150ms ease, border-color 150ms ease, box-shadow 160ms ease, background-color 150ms ease;
+}
+
+.gestio-row-card:hover {
+  border-color: rgba(13, 115, 119, 0.45);
+  box-shadow:
+    0 2px 6px rgba(15, 23, 42, 0.05),
+    0 10px 22px -8px rgba(13, 115, 119, 0.18);
+  transform: translateY(-1px);
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.2s ease-out forwards;
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: scale(0.98) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-modal-in {
+  animation: modalIn 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes pushSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-push-in {
+  animation: pushSlideIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
